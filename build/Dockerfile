@@ -20,7 +20,7 @@ RUN dotnet publish ${BUILD_PROJECT} --runtime ${TARGETRUNTIME} -c ${BUILD_CONFIG
 ###### ACTUAL CONTAINER ######
 
 FROM mcr.microsoft.com/dotnet/sdk:9.0.306-alpine3.22-amd64@sha256:85f8507e10f3bf6b1a13e02ab0630918be3993b30bd7706774b77d8b0d1a59ed AS final
-LABEL org.opencontainers.image.description="A simple tool to build a simple mermaid graph with dependency of a dotnet project."
+LABEL org.opencontainers.image.description="A simple tool to build a simple mermaid graph with dependencies, of a dotnet project."
 LABEL org.opencontainers.image.authors="https://github.com/j-dc"
 LABEL org.opencontainers.image.url="https://ghcr.io/j-dc/jdc-build-dependencygraph"
 

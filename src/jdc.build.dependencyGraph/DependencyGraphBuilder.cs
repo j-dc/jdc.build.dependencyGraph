@@ -19,6 +19,8 @@ namespace jdc.build.dependencyGraph {
             //first we get the need frameworks from the project file
             IEnumerable<string> frameworks = await projectReader.GetFrameworksAsync(projectFile, cancellationToken);
 
+            logger.LogInformation("Target frameworks found: {Frameworks}", string.Join(", ", frameworks));
+
             foreach (string framework in frameworks) {
                 var root = new DependencyNode(Path.GetFileNameWithoutExtension(projectFile.Name), "0.0.0.0");
 
@@ -27,6 +29,8 @@ namespace jdc.build.dependencyGraph {
                     { root.ToString(),root}
                 };
 
+
+                var projDeps = await projectReader.GetDependenciesAsync(projectFile, framework);
                 foreach (DependencyNode dep in await projectReader.GetDependenciesAsync(projectFile, framework)) {
                     string key = dep.ToString();
                     if (!root.Edges.ContainsKey(key)) {
